@@ -62,15 +62,15 @@ export function About() {
       ref={sectionRef}
       className="relative py-20 sm:py-28 overflow-hidden bg-[#FBF9F5] dark:bg-[#06101E]"
     >
-      {/* Subtle Brand Render Mood Background Watermark */}
+      {/* Subtle Evening Ambient Glow Watermark */}
       <div
-        className="absolute inset-y-0 start-0 w-1/3 opacity-[0.04] dark:opacity-[0.06] pointer-events-none select-none hidden lg:block"
+        className="absolute inset-y-0 start-0 w-1/3 opacity-[0.05] dark:opacity-[0.07] pointer-events-none select-none hidden lg:block"
         aria-hidden="true"
       >
         <picture>
-          <source srcSet={siteConfig.assets.brandRender.webp} type="image/webp" />
+          <source srcSet={siteConfig.assets.decorEveningGlow.webp} type="image/webp" />
           <img
-            src={siteConfig.assets.brandRender.jpg}
+            src={siteConfig.assets.decorEveningGlow.jpg}
             alt=""
             loading="lazy"
             className="w-full h-full object-cover"
@@ -80,7 +80,7 @@ export function About() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
-          {/* Collage Column (3 Real Interior Photos + Brand Mood Concept Card) */}
+          {/* Collage Column (4 Real Interior Photos from the New Center) */}
           <div className="lg:col-span-6 order-2 lg:order-1">
             <div className="relative grid grid-cols-12 gap-4 sm:gap-5 items-center">
               {/* Decorative Gold Halo Ring */}
@@ -89,22 +89,22 @@ export function About() {
                 aria-hidden="true"
               />
 
-              {/* Photo 1: Reception Area (Real) */}
+              {/* Photo 1: Signature Editorial Lounge (Real Portrait) */}
               <div className="col-span-7 about-parallax-up about-animate">
-                <div className="relative rounded-3xl overflow-hidden shadow-xl border-2 border-[#C9A66B]/45 bg-slate-900 group aspect-[4/4.6]">
+                <div className="relative rounded-3xl overflow-hidden shadow-xl border-2 border-[#C9A66B]/45 bg-slate-900 group aspect-[3/4]">
                   <picture>
-                    <source srcSet={siteConfig.assets.reception.webp} type="image/webp" />
+                    <source srcSet={siteConfig.assets.loungeEditorial.webp} type="image/webp" />
                     <img
-                      src={siteConfig.assets.reception.jpg}
+                      src={siteConfig.assets.loungeEditorial.jpg}
                       alt={
                         lang === 'ar'
-                          ? 'منطقة الاستقبال في مركز ترو سيرف للتدليك الصحي'
-                          : 'Reception area at True Serve Therapeutic Massage'
+                          ? 'صالة الضيافة والاسترخاء في مركز ترو سيرف للتدليك الصحي'
+                          : 'Signature hospitality lounge at True Serve Therapeutic Massage'
                       }
-                      width="575"
-                      height="700"
+                      width={siteConfig.assets.loungeEditorial.width}
+                      height={siteConfig.assets.loungeEditorial.height}
                       loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
                     />
                   </picture>
                   <div className="absolute top-3 start-3 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md text-white text-[11px] font-semibold border border-white/20">
@@ -113,60 +113,60 @@ export function About() {
                 </div>
               </div>
 
-              {/* Right Stack: Lounge Tulips (Real) + Brand Concept Mood */}
+              {/* Right Stack: Reception Wide (Landscape) + Private Care Suite (Portrait) */}
               <div className="col-span-5 flex flex-col gap-4 sm:gap-5 about-parallax-down">
-                {/* Photo 2: Lounge Tulips (Real) */}
-                <div className="about-animate relative rounded-3xl overflow-hidden shadow-lg border-2 border-[#C9A66B]/40 bg-slate-900 group aspect-square">
+                {/* Photo 2: Reception & Lounge Panorama (Real Landscape) */}
+                <div className="about-animate relative rounded-3xl overflow-hidden shadow-lg border-2 border-[#C9A66B]/40 bg-slate-900 group aspect-[4/3]">
                   <picture>
-                    <source srcSet={siteConfig.assets.loungeTulips.webp} type="image/webp" />
+                    <source srcSet={siteConfig.assets.receptionWide.webp} type="image/webp" />
                     <img
-                      src={siteConfig.assets.loungeTulips.jpg}
+                      src={siteConfig.assets.receptionWide.jpg}
                       alt={
                         lang === 'ar'
-                          ? 'صالة الضيافة والانتظار في مركز ترو سيرف'
-                          : 'Waiting lounge with tulips and gold coffee table at True Serve'
+                          ? 'منطقة الاستقبال الرخامية وصالة الانتظار في مركز ترو سيرف'
+                          : 'Backlit marble reception desk and waiting lounge at True Serve'
                       }
-                      width="750"
-                      height="735"
+                      width={siteConfig.assets.receptionWide.width}
+                      height={siteConfig.assets.receptionWide.height}
                       loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
                     />
                   </picture>
                 </div>
 
-                {/* Photo 3: Lounge with Wall Clock (Real) */}
-                <div className="about-animate relative rounded-3xl overflow-hidden shadow-lg border-2 border-[#C9A66B]/40 bg-slate-900 group aspect-[4/3.6]">
+                {/* Photo 3: Private Therapy Suite & Glass Shower (Real Portrait) */}
+                <div className="about-animate relative rounded-3xl overflow-hidden shadow-lg border-2 border-[#C9A66B]/40 bg-slate-900 group aspect-[3/3.6]">
                   <picture>
-                    <source srcSet={siteConfig.assets.loungeClock.webp} type="image/webp" />
+                    <source srcSet={siteConfig.assets.suitePrivate.webp} type="image/webp" />
                     <img
-                      src={siteConfig.assets.loungeClock.jpg}
+                      src={siteConfig.assets.suitePrivate.jpg}
                       alt={
                         lang === 'ar'
-                          ? 'البهو الداخلي وصالة الاستقبال في مركز ترو سيرف'
-                          : 'Interior lobby and reception desk at True Serve'
+                          ? 'غرفة عناية خاصة ومرافق استحمام نظيفة في مركز ترو سيرف'
+                          : 'Private therapy suite and spotless glass shower at True Serve'
                       }
-                      width="720"
-                      height="715"
+                      width={siteConfig.assets.suitePrivate.width}
+                      height={siteConfig.assets.suitePrivate.height}
                       loading="lazy"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
                     />
                   </picture>
                 </div>
               </div>
 
-              {/* Highlighted Floating Card: "The sessions are tailored to your condition" + Brand Mood thumbnail */}
+              {/* Highlighted Floating Card: "The sessions are tailored to your condition" + Real Reception Thumbnail */}
               <div className="col-span-12 about-animate mt-1">
                 <div className="glass-panel gold-border-glow rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4">
                   <div className="relative w-20 h-20 rounded-2xl overflow-hidden shrink-0 border border-[#C9A66B]/50">
                     <picture>
-                      <source srcSet={siteConfig.assets.brandRender.webp} type="image/webp" />
+                      <source srcSet={siteConfig.assets.receptionDesk.webp} type="image/webp" />
                       <img
-                        src={siteConfig.assets.brandRender.jpg}
+                        src={siteConfig.assets.receptionDesk.jpg}
                         alt={t.about.renderCaption}
-                        width="150"
-                        height="200"
+                        width={siteConfig.assets.receptionDesk.width}
+                        height={siteConfig.assets.receptionDesk.height}
                         loading="lazy"
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover object-center"
                       />
                     </picture>
                     <span className="sr-only">{t.about.conceptBadge}</span>

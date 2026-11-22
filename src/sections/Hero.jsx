@@ -45,6 +45,12 @@ export function Hero() {
   }, [lang, prefersReducedMotion]);
 
   const whatsappHref = buildWhatsAppUrl(t.hero.defaultWhatsappText);
+  const heroPhoto = isDark
+    ? siteConfig.assets.storefrontNight
+    : siteConfig.assets.storefrontDay;
+  const heroBgPhoto = isDark
+    ? siteConfig.assets.storefrontNight
+    : siteConfig.assets.loungeEditorial;
 
   const handleExploreClick = (e) => {
     e.preventDefault();
@@ -81,12 +87,12 @@ export function Hero() {
         aria-hidden="true"
       >
         <picture>
-          <source srcSet={siteConfig.assets.storefront.webp} type="image/webp" />
+          <source srcSet={heroBgPhoto.webp} type="image/webp" />
           <img
-            src={siteConfig.assets.storefront.jpg}
+            src={heroBgPhoto.jpg}
             alt=""
-            width="780"
-            height="755"
+            width={heroBgPhoto.width}
+            height={heroBgPhoto.height}
             fetchpriority="high"
             className="w-full h-full object-cover object-center scale-105"
           />
@@ -212,20 +218,20 @@ export function Hero() {
                 aria-hidden="true"
               />
 
-              {/* Main Masked Photo Card */}
-              <div className="relative rounded-[1.75rem] overflow-hidden shadow-2xl border-2 border-white/80 dark:border-slate-800/90 bg-slate-900 aspect-[4/4.2]">
+              {/* Main Masked Photo Card (Daytime storefront in Light Mode, Nighttime illuminated storefront in Dark Mode) */}
+              <div className="relative rounded-[1.75rem] overflow-hidden shadow-2xl border-2 border-white/80 dark:border-slate-800/90 bg-slate-900 aspect-[3/4]">
                 <picture>
-                  <source srcSet={siteConfig.assets.storefront.webp} type="image/webp" />
+                  <source srcSet={heroPhoto.webp} type="image/webp" />
                   <img
-                    src={siteConfig.assets.storefront.jpg}
+                    src={heroPhoto.jpg}
                     alt={
                       lang === 'ar'
                         ? 'واجهة مركز ترو سيرف للتدليك الصحي في الرياض'
                         : 'True Serve Therapeutic Massage storefront in Riyadh'
                     }
-                    width="780"
-                    height="755"
-                    className="w-full h-full object-cover object-center"
+                    width={heroPhoto.width}
+                    height={heroPhoto.height}
+                    className="w-full h-full object-cover object-top transition-all duration-700"
                   />
                 </picture>
 

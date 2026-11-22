@@ -56,30 +56,53 @@ export const siteConfig = {
   assets: {
     logo: '/assets/logo.webp',
     logoPng: '/assets/logo.png',
-    storefront: {
-      webp: '/assets/cropped/storefront.webp',
-      jpg: '/assets/cropped/storefront.jpg',
-      raw: '/assets/storefront.jpg',
+    storefrontDay: {
+      webp: '/assets/venue/storefront-day.webp',
+      jpg: '/assets/venue/storefront-day.jpg',
+      width: 834,
+      height: 1280,
     },
-    reception: {
-      webp: '/assets/cropped/reception.webp',
-      jpg: '/assets/cropped/reception.jpg',
-      raw: '/assets/reception.jpg',
+    storefrontNight: {
+      webp: '/assets/venue/storefront-night.webp',
+      jpg: '/assets/venue/storefront-night.jpg',
+      width: 876,
+      height: 1280,
     },
-    loungeTulips: {
-      webp: '/assets/cropped/lounge-tulips.webp',
-      jpg: '/assets/cropped/lounge-tulips.jpg',
-      raw: '/assets/lounge-tulips.jpg',
+    loungeEditorial: {
+      webp: '/assets/venue/lounge-editorial.webp',
+      jpg: '/assets/venue/lounge-editorial.jpg',
+      width: 960,
+      height: 1280,
     },
-    loungeClock: {
-      webp: '/assets/cropped/lounge-clock.webp',
-      jpg: '/assets/cropped/lounge-clock.jpg',
-      raw: '/assets/lounge-clock.jpg',
+    receptionWide: {
+      webp: '/assets/venue/reception-wide.webp',
+      jpg: '/assets/venue/reception-wide.jpg',
+      width: 1280,
+      height: 960,
     },
-    brandRender: {
-      webp: '/assets/cropped/brand-render.webp',
-      jpg: '/assets/cropped/brand-render.jpg',
-      raw: '/assets/brand-render.jpg',
+    receptionDesk: {
+      webp: '/assets/venue/reception-desk.webp',
+      jpg: '/assets/venue/reception-desk.jpg',
+      width: 960,
+      height: 1280,
+    },
+    suitePrivate: {
+      webp: '/assets/venue/suite-private.webp',
+      jpg: '/assets/venue/suite-private.jpg',
+      width: 960,
+      height: 1280,
+    },
+    decorEveningGlow: {
+      webp: '/assets/venue/decor-evening-glow.webp',
+      jpg: '/assets/venue/decor-evening-glow.jpg',
+      width: 720,
+      height: 1280,
+    },
+    hallwayMarble: {
+      webp: '/assets/venue/hallway-marble.webp',
+      jpg: '/assets/venue/hallway-marble.jpg',
+      width: 960,
+      height: 1280,
     },
   },
 };

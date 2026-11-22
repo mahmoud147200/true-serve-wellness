@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import {
   Camera,
   Maximize2,
@@ -12,12 +12,23 @@ import {
 import { useLang } from '../hooks/useAppContext';
 import { galleryImages } from '../i18n/translations';
 
+const GALLERY_CATEGORIES = ['all', 'exterior', 'lounge', 'decor', 'facilities'];
+
 export function Gallery() {
   const { lang, isRtl, t } = useLang();
+  const [activeCategory, setActiveCategory] = useState('all');
   const [lightboxIndex, setLightboxIndex] = useState(null);
   const [zoomed, setZoomed] = useState(false);
   const dialogRef = useRef(null);
   const touchStartX = useRef(null);
+
+  const filteredImages = useMemo(
+    () =>
+      activeCategory === 'all'
+        ? galleryImages
+        : galleryImages.filter((img) => img.category === activeCategory),
+    [activeCategory]
+  );
 
   const isOpen = lightboxIndex !== null;
 
@@ -34,16 +45,16 @@ export function Gallery() {
   const showPrev = useCallback(() => {
     setZoomed(false);
     setLightboxIndex((prev) =>
-      prev === null ? 0 : (prev - 1 + galleryImages.length) % galleryImages.length
+      prev === null ? 0 : (prev - 1 + filteredImages.length) % filteredImages.length
     );
-  }, []);
+  }, [filteredImages.length]);
 
   const showNext = useCallback(() => {
     setZoomed(false);
     setLightboxIndex((prev) =>
-      prev === null ? 0 : (prev + 1) % galleryImages.length
+      prev === null ? 0 : (prev + 1) % filteredImages.length
     );
-  }, []);
+  }, [filteredImages.length]);
 
   // Keyboard navigation + Focus Trap inside Lightbox
   useEffect(() => {
@@ -52,7 +63,6 @@ export function Gallery() {
     const prevFocused = document.activeElement;
     document.body.style.overflow = 'hidden';
 
-    // Focus the dialog container or close button on open
     const focusTimer = setTimeout(() => {
       const firstBtn = dialogRef.current?.querySelector('button');
       firstBtn?.focus();
@@ -113,7 +123,13 @@ export function Gallery() {
     touchStartX.current = null;
   };
 
-  const currentPhoto = isOpen ? galleryImages[lightboxIndex] : null;
+  const currentPhoto = isOpen ? filteredImages[lightboxIndex] : null;
+
+  const getAspectClass = (orientation) => {
+    if (orientation === 'landscape') return 'aspect-[4/3]';
+    if (orientation === 'tall') return 'aspect-[9/14]';
+    return 'aspect-[3/4]';
+  };
 
   return (
     <section
@@ -122,7 +138,7 @@ export function Gallery() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#0A8F4A]/12 dark:bg-[#00C853]/15 border border-[#0A8F4A]/30 text-[#0A8F4A] dark:text-[#00C853] text-xs sm:text-sm font-bold mb-4">
             <Camera className="w-4 h-4" />
             <span>{t.gallery.eyebrow}</span>
@@ -142,61 +158,91 @@ export function Gallery() {
           </div>
         </div>
 
-        {/* 4 Real Photos Asymmetric Masonry / Bento Grid with 3D Hover Perspective */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-          {galleryImages.map((img, idx) => {
-            const colSpan =
-              idx === 0 || idx === 3 ? 'md:col-span-7' : 'md:col-span-5';
+        {/* Category Filter Tabs */}
+        <div
+          role="tablist"
+          aria-label={t.gallery.title}
+          className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10"
+        >
+          {GALLERY_CATEGORIES.map((cat) => {
+            const isActive = activeCategory === cat;
             return (
-              <div
-                key={img.id}
-                className={`${colSpan} group relative rounded-3xl overflow-hidden shadow-xl border-2 border-[#C9A66B]/35 hover:border-[#0A5CBA] dark:hover:border-[#38BDF8] bg-slate-900 aspect-[16/11] sm:aspect-[16/10] transition-all duration-500`}
+              <button
+                key={cat}
+                role="tab"
+                type="button"
+                aria-selected={isActive}
+                onClick={() => {
+                  setActiveCategory(cat);
+                  setLightboxIndex(null);
+                }}
+                className={`min-h-[44px] px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold transition-all duration-200 ${
+                  isActive
+                    ? 'bg-gradient-to-r from-[#0A5CBA] to-[#0A8F4A] text-white shadow-glow scale-[1.02]'
+                    : 'glass-panel text-slate-700 dark:text-slate-300 hover:border-[#0A5CBA] dark:hover:border-[#38BDF8]'
+                }`}
               >
-                <button
-                  type="button"
-                  onClick={() => openLightbox(idx)}
-                  aria-label={`${t.gallery.viewLarger}: ${img.title[lang]}`}
-                  className="w-full h-full block text-start focus:outline-none"
-                >
-                  <picture>
-                    <source srcSet={img.srcWebp} type="image/webp" />
-                    <img
-                      src={img.srcJpg}
-                      alt={img.title[lang]}
-                      width={img.width}
-                      height={img.height}
-                      loading="lazy"
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700"
-                    />
-                  </picture>
-
-                  {/* Gradient Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#06101E]/90 via-[#06101E]/25 to-transparent opacity-90 group-hover:opacity-95 transition-opacity" />
-
-                  {/* Top Tag & Expand Icon */}
-                  <div className="absolute top-4 inset-x-4 flex items-center justify-between">
-                    <span className="px-3.5 py-1.5 rounded-full bg-white/90 dark:bg-[#0C1B30]/90 backdrop-blur-md text-slate-900 dark:text-white text-xs font-extrabold border border-[#C9A66B]/40 shadow-sm">
-                      {img.tag[lang]}
-                    </span>
-
-                    <span className="w-10 h-10 rounded-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-md text-slate-900 dark:text-white flex items-center justify-center shadow-md group-hover:scale-110 group-hover:bg-[#0A5CBA] group-hover:text-white transition-all">
-                      <Maximize2 className="w-4 h-4" />
-                    </span>
-                  </div>
-
-                  {/* Bottom Title & Caption */}
-                  <div className="absolute bottom-4 inset-x-5">
-                    <h3 className="text-base sm:text-xl font-extrabold text-white mb-1">
-                      {img.title[lang]}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-slate-200 line-clamp-2">
-                      {img.caption[lang]}
-                    </p>
-                  </div>
-                </button>
-              </div>
+                {t.gallery.categories[cat]}
+              </button>
             );
           })}
+        </div>
+
+        {/* Orientation-Aware Masonry Showcase of All 21 Real Center Photos */}
+        <div className="columns-1 sm:columns-2 lg:columns-3 gap-5 space-y-5">
+          {filteredImages.map((img, idx) => (
+            <div
+              key={img.id}
+              className="break-inside-avoid group relative rounded-3xl overflow-hidden shadow-xl border-2 border-[#C9A66B]/35 hover:border-[#0A5CBA] dark:hover:border-[#38BDF8] bg-slate-900 transition-all duration-500"
+            >
+              <button
+                type="button"
+                onClick={() => openLightbox(idx)}
+                aria-label={`${t.gallery.viewLarger}: ${img.title[lang]}`}
+                className={`w-full block text-start focus:outline-none relative ${getAspectClass(
+                  img.orientation
+                )}`}
+              >
+                <picture>
+                  <source srcSet={img.srcWebp} type="image/webp" />
+                  <img
+                    src={img.srcJpg}
+                    alt={img.title[lang]}
+                    width={img.width}
+                    height={img.height}
+                    loading="lazy"
+                    className={`w-full h-full object-cover ${
+                      img.objectPosition || 'object-center'
+                    } group-hover:scale-105 transition-transform duration-700`}
+                  />
+                </picture>
+
+                {/* Gradient Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#06101E]/88 via-[#06101E]/18 to-transparent opacity-85 group-hover:opacity-95 transition-opacity" />
+
+                {/* Top Tag & Expand Icon */}
+                <div className="absolute top-3.5 inset-x-3.5 flex items-center justify-between">
+                  <span className="px-3 py-1 rounded-full bg-white/90 dark:bg-[#0C1B30]/90 backdrop-blur-md text-slate-900 dark:text-white text-[11px] font-extrabold border border-[#C9A66B]/40 shadow-sm">
+                    {img.tag[lang]}
+                  </span>
+
+                  <span className="w-9 h-9 rounded-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-md text-slate-900 dark:text-white flex items-center justify-center shadow-md group-hover:scale-110 group-hover:bg-[#0A5CBA] group-hover:text-white transition-all">
+                    <Maximize2 className="w-4 h-4" />
+                  </span>
+                </div>
+
+                {/* Bottom Title & Caption */}
+                <div className="absolute bottom-3.5 inset-x-4">
+                  <h3 className="text-sm sm:text-base font-extrabold text-white mb-0.5 leading-snug">
+                    {img.title[lang]}
+                  </h3>
+                  <p className="text-[11px] sm:text-xs text-slate-200 line-clamp-2 leading-relaxed">
+                    {img.caption[lang]}
+                  </p>
+                </div>
+              </button>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -214,7 +260,7 @@ export function Gallery() {
           {/* Top Bar: Counter, Zoom Toggle, Close Button */}
           <div className="max-w-6xl mx-auto w-full flex items-center justify-between gap-4 z-20">
             <span className="px-4 py-2 rounded-full bg-slate-900/90 text-white text-xs sm:text-sm font-bold border border-[#C9A66B]/45 shadow-md">
-              {t.gallery.counterText(lightboxIndex + 1, galleryImages.length)}
+              {t.gallery.counterText(lightboxIndex + 1, filteredImages.length)}
             </span>
 
             <div className="flex items-center gap-2.5">
@@ -251,7 +297,7 @@ export function Gallery() {
 
             <div
               onClick={() => setZoomed((z) => !z)}
-              className={`max-h-[72vh] max-w-[88vw] rounded-2xl overflow-hidden shadow-2xl border border-[#C9A66B]/40 transition-transform duration-300 cursor-zoom-in ${
+              className={`max-h-[70vh] max-w-[88vw] rounded-2xl overflow-hidden shadow-2xl border border-[#C9A66B]/40 transition-transform duration-300 cursor-zoom-in ${
                 zoomed ? 'scale-125 cursor-zoom-out' : 'scale-100'
               }`}
             >
@@ -260,7 +306,7 @@ export function Gallery() {
                 <img
                   src={currentPhoto.srcJpg}
                   alt={currentPhoto.title[lang]}
-                  className="max-h-[72vh] w-auto object-contain select-none"
+                  className="max-h-[70vh] w-auto object-contain select-none"
                 />
               </picture>
             </div>
@@ -275,17 +321,17 @@ export function Gallery() {
             </button>
           </div>
 
-          {/* Bottom Caption & Thumbnail Strip */}
-          <div className="max-w-4xl mx-auto w-full text-center z-20">
+          {/* Bottom Caption & Horizontally Scrollable Thumbnail Strip */}
+          <div className="max-w-5xl mx-auto w-full text-center z-20">
             <h3 className="text-base sm:text-lg font-extrabold text-white mb-1">
               {currentPhoto.title[lang]}
             </h3>
-            <p className="text-xs sm:text-sm text-slate-300 mb-4">
+            <p className="text-xs sm:text-sm text-slate-300 mb-3">
               {currentPhoto.caption[lang]}
             </p>
 
-            <div className="flex items-center justify-center gap-2.5">
-              {galleryImages.map((thumb, idx) => (
+            <div className="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto pb-2 px-2">
+              {filteredImages.map((thumb, idx) => (
                 <button
                   key={thumb.id}
                   type="button"
@@ -294,15 +340,16 @@ export function Gallery() {
                     setZoomed(false);
                   }}
                   aria-label={thumb.title[lang]}
-                  className={`w-14 h-11 rounded-xl overflow-hidden border-2 transition-all ${
+                  className={`w-12 h-12 shrink-0 rounded-xl overflow-hidden border-2 transition-all ${
                     idx === lightboxIndex
                       ? 'border-[#00C853] scale-110 shadow-glow-green'
-                      : 'border-white/25 opacity-60 hover:opacity-100'
+                      : 'border-white/25 opacity-55 hover:opacity-100'
                   }`}
                 >
                   <img
                     src={thumb.srcWebp}
                     alt=""
+                    loading="lazy"
                     className="w-full h-full object-cover"
                   />
                 </button>
